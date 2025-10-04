@@ -1,0 +1,1975 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لعبة المقارنة بين جمع المذكر السالم والأفعال الخمسة</title>
+    <style>
+        /* ******************* التنسيقات الأساسية ******************* */
+        :root {
+            --primary-color: #0077b6; 
+            --secondary-color: #00b4d8; 
+            --accent-color: #ffb703; 
+            --text-color: #03045e;
+            --background-color: #f4f9f9; 
+            --correct-color: #4CAF50;
+            --wrong-color: #f44336;
+            --stage1-bg: #e6f7ff; 
+            --stage2-bg: #fff8e6; 
+            --stage3-bg: #e0ffe0; 
+            --stage1-title-bg: #5a5a5a; 
+            --stage2-title-bg: #8A2BE2; 
+            --stage3-title-bg: #008000; 
+            --vibrant-green-btn: #1abc9c; 
+            --table-border-color: #99d9ea; 
+            --dark-cyan: #005f6b; 
+            /* لون جديد للاسم والصف (أحمر مطفي) */
+            --student-data-color: #c0392b; 
+            /* لون بنفسجي غامق لعنوان المرحلة 3 (النص قبل الفيديو) */
+            --dark-purple: #5d3a77; 
+            /* لون أحمر غامق لعنوان المرحلة 3 (المطلوب في التعديل السابق) */
+            --dark-red-title: #A93226; 
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            text-align: right;
+            direction: rtl;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            font-size: 1.1em;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px; 
+            background-color: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 2.8em; 
+            text-align: center;
+            border-bottom: 4px solid var(--accent-color);
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding: 10px 15px;
+            background-color: var(--secondary-color);
+            color: white;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        /* تنسيق عرض النقاط داخل شريط العنوان */
+        .score-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .score-item span {
+            font-weight: normal;
+            font-size: 0.9em;
+            background-color: white;
+            color: var(--primary-color);
+            padding: 4px 10px;
+            border-radius: 5px;
+        }
+        /* إخفاء مربعات عرض نقاط المراحل الفردية */
+        .score-item .hidden-detail {
+            display: none; 
+        }
+
+
+        /* ******************* تنسيقات شاشة البدء (Start Screen) ******************* */
+        #startScreen {
+            padding: 50px;
+            text-align: center;
+            background-color: #f0f8ff; 
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border: 2px solid var(--primary-color);
+            line-height: 1.6;
+        }
+        /* لون الخط لجملة "أهلاً بك في لعبة المقارنة!" */
+        #startScreen h2 {
+            color: var(--dark-purple); /* بنفسجي غامق */
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+        /* خلفية جملة المقدمة */
+        #startScreen p {
+            font-size: 1.4em; 
+            line-height: 1.8; 
+            color: var(--text-color);
+            margin-bottom: 30px;
+            font-weight: bold;
+            background-color: #fffbe6; /* أصفر خفيف مطفي */
+            border: 2px solid var(--secondary-color);
+            padding: 15px;
+            border-radius: 10px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .input-group {
+            margin-bottom: 25px;
+            text-align: right;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .input-group label {
+            display: block;
+            font-weight: bold;
+            font-size: 1.3em;
+            margin-bottom: 8px;
+            color: var(--dark-cyan);
+        }
+        #startScreen input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            font-size: 1.2em;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+            text-align: right;
+        }
+        #startScreen input:focus {
+            border-color: var(--accent-color);
+            outline: none;
+        }
+        #startButton {
+            background-color: var(--vibrant-green-btn);
+            margin-top: 30px;
+            width: 50%;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        #startButton:hover {
+            background-color: #16a085;
+        }
+        
+        /* ******************* تنسيق عنوان المرحلة ******************* */
+        .stage-title {
+            font-size: 1.6em; 
+            text-align: center;
+            margin-bottom: 20px;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+        
+        #stage1 .stage-title { background-color: var(--stage1-title-bg); color: white; }
+        #stage2 .stage-title { background-color: var(--stage2-title-bg); color: white; }
+        /* لون خط عنوان المرحلة الثالثة إلى الأحمر الغامق */
+        #stage2-5 h2 {
+            font-size: 2.2em; 
+            color: var(--dark-red-title); /* أحمر غامق */
+            text-decoration: underline; 
+            margin-bottom: 25px;
+        }
+        #stage3 .stage-title { background-color: var(--stage3-title-bg); color: white; }
+
+        /* ******************* خلفيات المراحل ******************* */
+        #stage1, #stage2, #stage3, #stage2-5 { 
+            padding: 20px; 
+            border-radius: 10px;
+            border: 1px solid #ddd;
+        }
+
+        #stage1 { background-color: var(--stage1-bg); border-color: #cceeff; display: none; }
+        #stage2 { background-color: var(--stage2-bg); border-color: #ffe699; display: none; }
+        
+        /* تنسيق خاص للمرحلة 3 (الفيديو) */
+        #stage2-5 {
+            background-color: #e8f5f5; 
+            border-color: #33a39e; 
+            text-align: center;
+            display: none;
+            padding: 40px 20px;
+        }
+        /* تكبير وتغيير لون خط الفقرة قبل الفيديو */
+        #stage2-5 p {
+            background-color: #ffffff;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 1.6em; 
+            line-height: 1.7;
+            color: var(--dark-purple); /* بنفسجي غامق */
+            font-weight: bold;
+            border: 1px solid #ddd;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+        
+        #stage3 { 
+            background-color: var(--stage3-bg); 
+            border-color: #90ee90;
+            padding: 30px; 
+            display: none; 
+            line-height: 1.8; 
+        }
+        
+        /* ******************* تنسيقات الأزرار العامة ******************* */
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 14px 35px; 
+            font-size: 1.4em; 
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s, opacity 0.2s;
+            display: block;
+            width: 100%;
+            margin-top: 25px; 
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: var(--secondary-color);
+        }
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        /* ******************* تنسيقات شريط التنقل الجديد ******************* */
+        .navigation-bar {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px; 
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 2px solid #ddd;
+        }
+
+        .navigation-bar button {
+            width: 33%; 
+            margin-top: 0;
+            font-size: 1.2em; 
+            padding: 12px 20px;
+        }
+        
+        /* زر تحليل الإجابة - لون مميز */
+        .nav-analyze {
+            background-color: var(--accent-color); 
+            color: var(--text-color); /* لون النص الأساسي */
+        }
+        .nav-analyze:hover {
+            background-color: #ffc94e;
+        }
+        
+        /* التعديل: تنسيق زر التحليل بعد الضغط عليه (بدلاً من التعطيل الكامل) */
+        .nav-analyze.analyzed {
+            background-color: #95a5a6; /* لون رمادي هادئ */
+            color: white; /* تم إصلاح هذا اللون لجعله أبيض وليس باهتاً */
+            cursor: pointer; 
+            opacity: 1; 
+        }
+        .nav-analyze.analyzed:hover {
+             background-color: #7f8c8d; 
+        }
+
+        /* زر السابق - لون هادئ */
+        .nav-previous {
+            background-color: #6c757d; 
+        }
+        .nav-previous:hover {
+            background-color: #5a6268;
+        }
+        
+        /* زر التالي - اللون الأساسي */
+        .nav-next {
+            background-color: var(--primary-color); 
+        }
+        /* لون زر الطباعة */
+        #printScoreButton {
+            background-color: var(--dark-cyan); 
+        }
+        #printScoreButton:hover:not(:disabled) {
+            background-color: #004c55;
+        }
+        
+        /* ******************* تنسيقات المرحلة الأولى والثانية ******************* */
+        .action-verb {
+            font-size: 2.5em; 
+            color: var(--accent-color);
+            background-color: var(--text-color);
+            padding: 10px 25px;
+            border-radius: 15px;
+            display: inline-block;
+            margin: 15px 0 30px 0;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .question-item {
+            margin-bottom: 25px;
+            padding: 18px; 
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            background-color: #f0f0f0; 
+        }
+        
+        .question-label {
+            font-weight: 900; 
+            font-size: 1.5em; 
+            display: block;
+            margin-bottom: 15px;
+        }
+        
+        #stage1 .question-label {
+            color: #B03A2E; 
+        }
+        
+        #stage2 .question-label {
+            color: #1F4E79; 
+        }
+        
+        .options-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .option-label {
+            background-color: #f0f8ff; 
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            padding: 18px 10px; 
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 1.25em; 
+            font-weight: bold; 
+            text-align: center;
+        }
+        
+        /* تنسيق الخيارات المعطلة بعد التحليل (تم إلغاؤه في JS ولكن تم الاحتفاظ به كـ fallback) */
+        input[type="radio"]:disabled + .option-label {
+            opacity: 0.8;
+            background-color: #f7f7f7 !important; /* Lighter background to show disabled state */
+            cursor: default !important;
+            border-color: #ccc !important;
+            box-shadow: none !important;
+        }
+
+
+        /* تنسيق التغذية الراجعة البصرية */
+        .option-label.correct-feedback {
+            background-color: var(--correct-color) !important;
+            color: white !important;
+            border-color: var(--correct-color) !important;
+        }
+        .option-label.wrong-feedback {
+            background-color: var(--wrong-color) !important;
+            color: white !important;
+            border-color: var(--wrong-color) !important;
+        }
+        .option-label.wrong-feedback::before {
+            content: "❌ ";
+        }
+        .option-label.correct-feedback::before {
+            content: "✅ ";
+        }
+
+        input[type="radio"] { display: none; }
+        input[type="radio"]:checked + .option-label {
+            background-color: var(--secondary-color);
+            color: white;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 5px rgba(0, 119, 182, 0.5);
+        }
+
+        /* ******************* تنسيقات بازل السحب والإفلات ******************* */
+        #stage3-content-wrapper {
+            display: flex;
+            gap: 25px;
+            flex-direction: row-reverse; 
+            align-items: flex-start; 
+        }
+
+        #drag-items-wrapper {
+            flex: 1; 
+            min-width: 200px; 
+            padding: 15px;
+            border: 2px dashed var(--vibrant-green-btn); 
+            border-radius: 12px;
+            background-color: #f7fff7; 
+            position: sticky;
+            top: 10px; 
+            z-index: 10; 
+        }
+        
+        #draggable-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            min-height: 100px;
+            margin-bottom: 0;
+            padding: 0;
+            border: none;
+            box-shadow: none;
+            background-color: transparent; 
+        }
+        
+        .drag-item {
+            cursor: grab;
+            background-color: #ffcc66; 
+            color: var(--text-color);
+            padding: 10px 15px; 
+            border-radius: 8px;
+            font-weight: bold;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+            transition: transform 0.1s, opacity 0.1s, background-color 0.3s;
+            font-size: 1em;
+            text-align: center;
+            white-space: normal;
+            max-width: 150px; 
+            position: relative; 
+            z-index: 5; 
+        }
+        .drag-item:active {
+            cursor: grabbing;
+            transform: scale(1.05);
+            opacity: 0.9;
+        }
+        
+        /* منع السحب عندما تكون اللعبة منتهية */
+        .drag-item[draggable="false"] {
+            cursor: default !important;
+            opacity: 1 !important;
+            box-shadow: none !important;
+        }
+        
+        .comparison-table {
+            flex: 2; 
+            min-width: 60%;
+            border-collapse: collapse;
+            margin-top: 0; 
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            table-layout: fixed; 
+        }
+        .comparison-table th, .comparison-table td {
+            border: 1px solid var(--table-border-color); 
+            padding: 14px;
+            text-align: right;
+            font-size: 1.1em;
+            height: 70px;
+            vertical-align: middle;
+        }
+        .comparison-table th {
+            background-color: var(--primary-color); 
+            color: white;
+            font-weight: 900; 
+            font-size: 1.5em; 
+            text-align: center;
+        }
+        /* تلوين وتكبير خط عمود "وجه المقارنة" (العمود الأول) */
+        .comparison-table tr td:first-child {
+            background-color: #e6f7ff; 
+            font-weight: 900; 
+            color: black; 
+            font-size: 1.8em; 
+        }
+        /* تظليل عمود الأفعال الخمسة (العمود الثالث) */
+        .comparison-table tr td:nth-child(3) {
+            background-color: #ffe6f0; 
+        }
+        .drop-target {
+            background-color: #f7f7f7; 
+            text-align: center;
+            position: relative;
+            min-width: 150px;
+            word-wrap: break-word; 
+        }
+        /* تنسيقات التحليل البصري للبازل */
+        .drop-target.correct {
+            background-color: var(--correct-color) !important;
+        }
+        .drop-target.wrong {
+            background-color: var(--wrong-color) !important;
+        }
+        .drag-item.correct {
+            background-color: #9cff9c !important; 
+            color: var(--text-color);
+            box-shadow: none;
+        }
+        .drag-item.wrong {
+            background-color: #ff9c9c !important; 
+            color: var(--text-color);
+            box-shadow: none;
+        }
+
+        /* ******************* تنسيقات استجابة الشاشات الصغيرة ******************* */
+        @media (max-width: 768px) {
+            #stage3-content-wrapper {
+                flex-direction: column; 
+            }
+            #drag-items-wrapper {
+                order: -1; 
+                width: 100%;
+                min-width: auto;
+                margin-bottom: 20px;
+                position: static; 
+                top: auto; 
+            }
+            /* ترتيب الأزرار في المرحلة 2.5 على الشاشات الصغيرة */
+             .navigation-bar {
+                flex-direction: column;
+                gap: 10px !important;
+             }
+             .navigation-bar button {
+                width: 100% !important;
+             }
+             #startButton {
+                width: 100%;
+             }
+        }
+        
+        /* ******************* تنسيقات النافذة المنبثقة (Modal) ******************* */
+        .modal {
+            display: none; 
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8); 
+            justify-content: center; 
+            align-items: center; 
+        }
+        
+        .modal-content {
+            background-color: #ffffff;
+            margin: auto; 
+            padding: 30px;
+            padding-top: 60px; 
+            border-radius: 15px;
+            width: 95%; 
+            max-width: 750px; 
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.5s;
+            position: relative; 
+            max-height: 90vh; 
+            overflow-y: auto; 
+        }
+        
+        /* زر الرجوع */
+        .close-top-btn {
+            position: absolute;
+            left: 20px; 
+            top: 20px; 
+            font-size: 1.1em; 
+            font-weight: bold; 
+            color: white; 
+            cursor: pointer;
+            padding: 8px 15px; 
+            background: #f44336; 
+            border-radius: 8px; 
+            transition: background-color 0.2s;
+            z-index: 1010;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            text-decoration: none; 
+            text-align: center;
+        }
+        
+        .modal-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 18px 30px;
+            margin: -60px -30px 20px -30px; 
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+            font-size: 2em; 
+            text-align: center;
+            font-weight: bold;
+        }
+        .modal-body {
+            font-size: 1.15em;
+            line-height: 1.7; 
+            text-align: right;
+            padding: 15px 0; 
+        }
+        .analysis-item {
+             padding: 8px 0;
+             border-bottom: 1px dotted #ccc;
+             font-size: 1em; 
+        }
+        
+        /* تنسيق خاص للبطاقات المفقودة في نافذة التحليل */
+        #missing-items-section {
+            background-color: #fff9e6;
+            border: 2px dashed #ffc94e;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        #missing-items-section h4 {
+            color: #d89600;
+            margin-top: 0;
+            font-size: 1.2em;
+            border-bottom: 1px solid #ffc94e;
+            padding-bottom: 5px;
+            margin-bottom: 10px;
+        }
+        
+        .final-score-display {
+            background-color: var(--accent-color); 
+            color: var(--text-color);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 25px;
+            font-size: 1.3em; 
+            font-weight: 900;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            border: 2px solid var(--primary-color);
+        }
+        
+        /* ******************* تنسيقات نافذة التحذير ******************* */
+        #warningModal {
+            display: none; 
+            position: fixed;
+            z-index: 1100; 
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+            justify-content: center; 
+            align-items: center; 
+        }
+        #warningModal .modal-content-small {
+            background-color: #ffe0e0; 
+            padding: 30px;
+            border-radius: 12px;
+            width: 80%;
+            max-width: 450px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            border: 3px solid var(--wrong-color);
+        }
+        #warningModal h4 {
+            color: var(--wrong-color);
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        #warningModal button {
+            background-color: var(--wrong-color);
+            width: 50%;
+            margin-top: 15px;
+            padding: 10px;
+            font-size: 1.1em;
+            border-radius: 8px;
+        }
+        
+         /* ******************* تنسيقات شاشة النتيجة النهائية ******************* */
+        #finalScoreScreen {
+            padding: 50px;
+            text-align: center;
+            background-color: #e8f5f5; 
+            border-radius: 15px;
+            border: 2px solid var(--dark-cyan);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        #finalScoreScreen h2 {
+            color: var(--primary-color);
+            font-size: 3em; 
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 900;
+            border-bottom: 5px double var(--accent-color);
+            padding-bottom: 10px;
+        }
+        
+        /* تنسيق بيانات الطالب */
+        .print-data {
+            text-align: center;
+            display: block; 
+            max-width: 500px;
+            margin: 0 auto 30px auto;
+            padding: 15px 25px;
+            border: 3px dashed var(--vibrant-green-btn);
+            border-radius: 12px;
+            background-color: #f7fff7;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        .print-data p {
+            font-size: 1.6em; /* خط كبير لبيانات الطالب */
+            font-weight: bold;
+            color: var(--dark-cyan);
+            margin: 8px 0;
+        }
+        /* لون اسم الطالب والصف بلون مميز في صفحة النتيجة */
+        #finalScoreScreen strong {
+             font-weight: 900;
+             color: var(--student-data-color); /* أحمر مطفي */
+        }
+        
+        /* صندوق التحفيز */
+        .motivation-box-print {
+            padding: 30px;
+            border-radius: 18px;
+            margin-bottom: 35px;
+            text-align: center;
+            border: 4px solid; 
+            line-height: 1.7;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        /* التعديل 1 (سابق): تكبير خط الرسالة التحفيزية */
+        .motivation-box-print p {
+            font-size: 1.8em; 
+            line-height: 1.8;
+            font-weight: normal;
+            color: #333;
+        }
+        .motivation-box-print h3 {
+            font-size: 2.5em; 
+            margin-top: 0;
+            font-weight: 900;
+            color: #555;
+        }
+
+
+        /* التعديل 2 (سابق): إعادة تصميم صندوق النتيجة */
+        .score-summary-print {
+            background-color: #ffffff; /* خلفية بيضاء لتبدو كبطاقة */
+            border: 5px double var(--primary-color); /* إطار مزدوج بارز */
+            padding: 40px;
+            border-radius: 25px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        /* خط علوي زخرفي */
+        .score-summary-print::before {
+             content: "⭐ ⭐ ⭐";
+             position: absolute;
+             top: 0;
+             left: 0;
+             width: 100%;
+             background-color: var(--accent-color);
+             padding: 5px 0;
+             font-size: 1.5em;
+             color: white;
+             font-weight: bold;
+        }
+        .score-summary-print p {
+            font-size: 1.8em; /* تكبير خط الجملة التوضيحية */
+            font-weight: bold;
+            color: var(--text-color); 
+            margin-top: 25px; /* لترك مسافة للخط الزخرفي */
+            border-bottom: 2px solid var(--secondary-color); 
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+         }
+        /* تصغير حجم خط الدرجة النهائية في صفحة النتيجة */
+        .score-value-print {
+            font-size: 4em; /* تكبير الدرجة نفسها */
+            font-family: 'Georgia', serif;
+            font-weight: 900;
+            color: var(--wrong-color); 
+            display: block;
+            margin: 0;
+            padding: 10px 0;
+            background-color: #f7fff7; /* خلفية فاتحة للدرجة */
+            border-radius: 10px;
+        }
+        
+         /* ******************* تنسيقات الطباعة (المرحلة الابتدائية) ******************* */
+        @media print {
+            /* إخفاء العناصر غير المرغوب فيها للطباعة */
+            .header-bar, .container > h1, .navigation-bar, #printResultButton, .close-top-btn, #finalScoreScreen button, .extra-details-print { 
+                display: none !important; 
+            }
+            /* جعل الإجابات المختارة تبدو عادية في الطباعة حتى لو كانت معطلة */
+            input[type="radio"]:disabled + .option-label {
+                 background-color: #f0f8ff !important;
+                 opacity: 1 !important;
+                 cursor: default !important;
+            }
+
+            body {
+                background: white !important;
+                padding: 0;
+                font-family: 'Arial', sans-serif !important;
+                color: black !important;
+                font-size: 12pt !important;
+                min-height: auto;
+            }
+            .container {
+                box-shadow: none;
+                padding: 20px;
+                border: none;
+                width: 100%;
+                max-width: 100%;
+            }
+            #finalScoreScreen {
+                display: block !important;
+                padding: 20px !important;
+                border: 3px double #333 !important; /* إطار بسيط للطباعة */
+                background: white !important;
+                box-shadow: none;
+            }
+            #finalScoreScreen h2 {
+                color: var(--primary-color) !important;
+                font-size: 24pt; /* خط أكبر للعنوان */
+                text-align: center;
+                border-bottom: 4px solid var(--accent-color);
+                padding-bottom: 10px;
+                margin-bottom: 25px;
+            }
+            /* جعل لون اسم الطالب والصف باللون الأحمر المطفي في وضع الطباعة */
+            #finalScoreScreen strong {
+                 font-weight: 900;
+                 color: var(--student-data-color) !important; /* أحمر مطفي */
+            }
+            
+            /* تنسيق بيانات الطالب */
+            .print-data {
+                max-width: 100%;
+                margin: 0 auto 20px auto;
+                padding: 10px 15px;
+                border: 2px dashed #999;
+                background-color: #f0f0f0;
+            }
+            /* التعديل 2: تكبير خط الاسم والصف في صفحة الطباعة */
+            .print-data p {
+                font-size: 16pt !important; 
+                margin: 4px 0;
+            }
+            
+            /* صندوق التحفيز */
+            .motivation-box-print {
+                padding: 15px;
+                border-radius: 10px;
+                margin-bottom: 25px;
+                border: 2px solid #666; 
+            }
+            .motivation-box-print h3 {
+                font-size: 16pt; 
+            }
+            /* التعديل 1 (سابق): خط الرسالة التحفيزية في الطباعة */
+            .motivation-box-print p {
+                font-size: 14pt !important; /* خط أكبر في الطباعة */
+                line-height: 1.6;
+            }
+
+            /* التعديل 2 (سابق): تنسيق صندوق النتيجة في الطباعة */
+            .score-summary-print {
+                background-color: #eee !important;
+                border: 3px solid #333 !important;
+                padding: 20px !important;
+                border-radius: 15px !important;
+            }
+            .score-summary-print::before {
+                display: none !important;
+            }
+             .score-summary-print p {
+                font-size: 14pt !important; 
+                color: black !important;
+                border-bottom: 1px solid #aaa !important;
+                padding-bottom: 5px !important;
+                margin-top: 0 !important;
+             }
+            /* التعديل 3: تغيير لون خط الدرجة النهائية في وضع الطباعة */
+            .score-value-print {
+                font-size: 24pt !important; /* حجم مناسب للطباعة */
+                color: var(--primary-color) !important; /* تم تغيير اللون */
+                margin: 10px 0;
+                border-bottom: 1px solid #999;
+                padding-bottom: 5px;
+                background-color: transparent !important;
+            }
+            
+            /* التعديل 1: تنسيق جملة المعلم المضافة للطباعة (تكبير و خلفية لونية) */
+            .teacher-note {
+                display: block;
+                font-size: 30pt !important; /* تم التكبير لبروز أكبر */
+                font-weight: 900 !important;
+                text-align: center;
+                margin-top: 30px;
+                line-height: 1.8;
+                border: 3px dashed #1f4e79 !important; 
+                padding: 20px !important;
+                border-radius: 12px;
+                background-color: #f0f8ff !important; 
+                color: #1f4e79 !important; 
+                box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            }
+        }
+        
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🏆 لعبة المقارنة بين جمع المذكر السالم و الأفعال الخمسة 🏆</h1>
+    
+    <div class="header-bar">
+        <span id="currentStage">المرحلة الحالية: 1 من 4 (الصيغ الخمس)</span>
+        <div class="score-item">
+            <span>الكل: <span id="totalScoreDisplay">0.0 / 16</span></span>
+            <span id="stage1ScoreDisplay" class="hidden-detail">0.0 / 5</span>
+            <span id="stage2ScoreDisplay" class="hidden-detail">0.0 / 4</span>
+            <span id="stage3ScoreDisplay" class="hidden-detail">0.0 / 7</span>
+        </div>
+    </div>
+    
+    <div id="startScreen" style="display: none;">
+        <h2>أهلاً بك في لعبة المقارنة!</h2>
+        <p>
+            تتكون اللعبة من 4 مراحل متدرجة، هدفها مساعدتك على ترسيخ الفروقات الأساسية بين جمع المذكر السالم والأفعال الخمسة.
+        </p>
+        
+        <div class="input-group">
+            <label for="studentNameInput">الاسم الثلاثي:</label>
+            <input type="text" id="studentNameInput" placeholder="أدخل اسم الطالب الثلاثي" required>
+        </div>
+        <div class="input-group">
+            <label for="studentClassInput">الفصل الدراسي:</label>
+            <input type="text" id="studentClassInput" placeholder="مثال: خامس / أ" required>
+        </div>
+        
+        <button type="button" id="startButton">ابدأ اللعبة</button>
+    </div>
+
+
+    <div id="stage1">
+        <p class="stage-title">المرحلة الأولى: حوّل الفعل إلى الصيغ الخمس (5 نقاط)</p>
+        <div style="text-align:center;">
+            <span class="action-verb">الفعل الأساسي: يَفْهَمُ</span>
+        </div>
+
+        <div id="forms-container">
+            </div>
+        
+        <div class="navigation-bar">
+            <button type="button" class="nav-previous" disabled>السابق</button>
+            
+            <button type="button" class="nav-analyze" onclick="checkStage1()" id="navAnalyze1">تحليل الإجابة</button>
+            
+            <button type="button" class="nav-next" onclick="goToStage2()" id="navNext1" disabled>التالي</button>
+        </div>
+    </div>
+
+    <div id="stage2">
+        <p class="stage-title">المرحلة الثانية: اختر الفعل الصحيح لإكمال الفراغ (4 نقاط)</p>
+        
+        <div id="extraction-container">
+            </div>
+
+        <div class="navigation-bar">
+            <button type="button" class="nav-previous" onclick="goToStage1()">السابق</button>
+            
+            <button type="button" class="nav-analyze" onclick="checkStage2()" id="navAnalyze2">تحليل الإجابة</button>
+            
+            <button type="button" class="nav-next" onclick="goToStage2_5()" id="navNext2" disabled>التالي</button>
+        </div>
+    </div>
+    
+    <div id="stage2-5">
+        
+        <h2>المرحلة الثالثة: إثراء تعليمي (فيديو)</h2>
+        
+        <p>
+            لتتمكن من حل أسئلة المرحلة الرابعة (البازل) بدون أخطاء، <br>
+            **قم بمشاهدة هذا الفيديو التعليمي القصير مباشرة هنا:**
+        </p>
+        
+        <div style="position: relative; width: 100%; max-width: 700px; margin: 0 auto 30px; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+            <iframe 
+                id="videoIframe"
+                src="" 
+                style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" 
+                frameborder="0" 
+                allow="autoplay; encrypted-media" 
+                allowfullscreen>
+            </iframe>
+        </div>
+        
+        <div class="navigation-bar" style="border-top: none;">
+            <button type="button" class="nav-previous" onclick="goToStage2()">السابق</button> 
+            
+            <button type="button" class="nav-analyze" disabled>مشاهدة ممتعة</button>
+            
+            <button type="button" class="nav-next" onclick="goToStage3()">التالي</button>
+        </div>
+    </div>
+    
+    <div id="stage3">
+        <p class="stage-title">المرحلة الرابعة: لعبة البازل (7 نقاط)</p>
+        
+        <h3 style="color: var(--text-color); text-align: center; font-size: 1.8em; margin-bottom: 20px;">قم بسحب وإفلات الخصائص في أماكنها الصحيحة:</h3>
+        
+        <div id="stage3-content-wrapper">
+            
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th style="width: 33%;">وجه المقارنة</th>
+                        <th style="width: 33%;">جمع المذكر السالم</th>
+                        <th style="width: 33%;">الأفعال الخمسة</th>
+                    </tr>
+                </thead>
+                <tbody id="drop-table-body">
+                    </tbody>
+            </table>
+
+            <div id="drag-items-wrapper">
+                 <h4 style="color: var(--primary-color); text-align: center; margin-bottom: 10px; font-size: 1.2em;">بطاقات البازل</h4>
+                <div id="draggable-items">
+                    </div>
+            </div>
+        </div>
+        
+        <div class="navigation-bar">
+            <button type="button" class="nav-previous" onclick="goToStage2_5()">السابق</button>
+            
+            <button type="button" class="nav-analyze" onclick="checkStage3(false)" id="navAnalyze3">تحليل الإجابة</button>
+            
+            <button type="button" id="printScoreButton" onclick="finishGameAndPrint()" disabled>🖨️ طباعة النتيجة</button>
+        </div>
+    </div>
+    
+    <div id="finalScoreScreen" style="display: none;">
+        </div>
+</div>
+
+<div id="resultModal" class="modal">
+    <div class="modal-content">
+        <span class="close-top-btn" id="modalCloseBtnTop" onclick="closeModalAndProceed()">رجوع</span> 
+        <div class="modal-header" id="modalHeader"></div>
+        <div class="modal-body" id="modalBody"></div>
+        <div class="modal-footer"></div>
+    </div>
+</div>
+
+<div id="warningModal" class="modal">
+    <div class="modal-content-small">
+        <h4 id="warningHeader"></h4>
+        <p id="warningBody" style="font-size: 1.1em; color: var(--text-color);"></p>
+        <button type="button" onclick="document.getElementById('warningModal').style.display='none'">حسنًا</button>
+    </div>
+</div>
+
+
+<script>
+    // ******************* متغيرات اللعبة الأساسية *******************
+    const maxScore = 16; 
+    let totalScore = 0;
+    let stage1Score = 0; 
+    let stage2Score = 0; 
+    let stage3Score = 0;
+    let gameFinished = false; 
+    
+    // **متغيرات بيانات الطالب**
+    let studentName = '';
+    let studentClass = '';
+    
+    // **متغيرات حالة التحقق**
+    let stage3Checked = false; // لتتبع حالة تحليل البازل
+
+    // تعريف مصدر الفيديو الجديد (رابط جوجل درايف المدمج)
+    const videoOriginalSrc = "https://drive.google.com/file/d/1fz4iZH9VRGAwi1SU6deaeWq2uojVE715/preview"; 
+
+    // ******************* بيانات المراحل *******************
+    
+    // المرحلة الأولى (5 نقاط / 1 نقطة للسؤال)
+    const stage1Questions = [
+        { label: 'ألف الاثنين (غائب):', name: 'q0', correct: 'يفهمان', options: ['يفهمان', 'تفهمين', 'تفهم'] },
+        { label: 'ألف الاثنين (مخاطب):', name: 'q1', correct: 'تفهمان', options: ['تفهم', 'تفهمان', 'يفهمون'] },
+        { label: 'واو الجماعة (غائب):', name: 'q2', correct: 'يفهمون', options: ['يفهمان', 'يفهمون', 'تفهمون'] },
+        { label: 'واو الجماعة (مخاطب):', name: 'q3', correct: 'تفهمون', options: ['تفهموا', 'تفهمون', 'يفهمون'] },
+        { label: 'ياء المخاطبة (مخاطبة):', name: 'q4', correct: 'تفهمين', options: ['تفهمي', 'تفهمين', 'تفهمون'] }
+    ];
+    const scorePerQ1 = 5 / stage1Questions.length; 
+
+    // المرحلة الثانية (4 نقاط / 1 نقطة للسؤال)
+    const stage2Questions = [
+        { sentence: '1. الطالبان ( ... ) إلى المكتبة', name: 'q5', correct: 'يذهبان', options: ['يذهبون', 'يذهبان', 'يذهب'] },
+        { sentence: '2. أنتم ( ... ) واجباتكم بنجاح', name: 'q6', correct: 'تنجزون', options: ['تنجزان', 'تنجزوا', 'تنجزون'] },
+        { sentence: '3. أنتِ ( ... ) بخطٍ جميل', name: 'q7', correct: 'تكتبين', options: ['تكتبي', 'تكتبان', 'تكتبين'] },
+        { sentence: '4. المخترعون ( ... ) بجد', name: 'q8', correct: 'يعملون', options: ['يعمل', 'يعملان', 'يعملون'] }
+    ];
+    const scorePerQ2 = 4 / stage2Questions.length; 
+
+    // المرحلة الرابعة (7 نقاط / 0.5 نقطة للعنصر)
+    let draggableItemsData = [
+        { item: 'كل فعل مضارع اتصلت به الألف أو الواو أو الياء.', target: 'col2-t1', fullText: 'التعريف: الأفعال الخمسة', class: 'col2' },
+        { item: 'ما دل على أكثر من اثنين من الذكور العاقلين...', target: 'col1-t1', fullText: 'التعريف: جمع المذكر', class: 'col1' },
+        { item: 'ألف الاثنين/واو الجماعة/ياء المخاطبة', target: 'col2-t3', fullText: 'الإضافة إلى الكلمة: ألف الاثنين/واو الجماعة/ياء المخاطبة', class: 'col2' },
+        { item: 'واو ونون / ياء ونون', target: 'col1-t3', fullText: 'الإضافة إلى الكلمة: واو ونون / ياء ونون', class: 'col1' },
+        { item: 'معلمين – مهندسين', target: 'col1-t7', fullText: 'أمثلة: جمع المذكر', class: 'col1' },
+        { item: '- يفعلان، تفعلين', target: 'col2-t7', fullText: 'أمثلة: الأفعال الخمسة', class: 'col2' },
+        { item: 'فعل مضارع', target: 'col2-t2', fullText: 'نوع الكلمة: فعل مضارع', class: 'col2' },
+        { item: 'اسم', target: 'col1-t2', fullText: 'نوع الكلمة: اسم', class: 'col1' },
+        { item: 'ثبوت النون', target: 'col2-t4', fullText: 'علامة الرفع: ثبوت النون', class: 'col2' },
+        { item: 'الواو', target: 'col1-t4', fullText: 'علامة الرفع: الواو', class: 'col1' },
+        { item: 'حذف النون', target: 'col2-t5', fullText: 'علامة النصب: حذف النون', class: 'col2' },
+        { item: 'الياء', target: 'col1-t5', fullText: 'علامة النصب: الياء', class: 'col1' },
+        { item: 'حذف النون (جزم)', target: 'col2-t6', fullText: 'علامة الجر/الجزم: حذف النون (جزم)', class: 'col2' },
+        { item: 'الياء (جر)', target: 'col1-t6', fullText: 'علامة الجر/الجزم: الياء (جر)', class: 'col1' },
+    ];
+    
+    // تعريف الجدول النهائي
+    const finalTableData = [
+        { label: 'التعريف', col1Target: 'col1-t1', col2Target: 'col2-t1' },
+        { label: 'نوع الكلمة', col1Target: 'col1-t2', col2Target: 'col2-t2' },
+        { label: 'الإضافة إلى الكلمة', col1Target: 'col1-t3', col2Target: 'col2-t3' },
+        { label: 'علامة الرفع', col1Target: 'col1-t4', col2Target: 'col2-t4' },
+        { label: 'علامة النصب', col1Target: 'col1-t5', col2Target: 'col2-t5' },
+        { label: 'علامة الجر/الجزم', col1Target: 'col1-t6', col2Target: 'col2-t6' },
+        { label: 'أمثلة', col1Target: 'col1-t7', col2Target: 'col2-t7' }
+    ];
+    
+    const scorePerDrop = 7 / draggableItemsData.length; 
+
+    // ******************* عناصر DOM *******************
+    const formsContainer = document.getElementById('forms-container');
+    const extractionContainer = document.getElementById('extraction-container');
+    const totalScoreDisplay = document.getElementById('totalScoreDisplay');
+    const currentStageEl = document.getElementById('currentStage');
+    const stage1El = document.getElementById('stage1');
+    const stage2El = document.getElementById('stage2');
+    const stage2_5_El = document.getElementById('stage2-5'); 
+    const stage3El = document.getElementById('stage3'); 
+    const startScreen = document.getElementById('startScreen');
+    const finalScoreScreen = document.getElementById('finalScoreScreen');
+    const modal = document.getElementById('resultModal');
+    const modalHeader = document.getElementById('modalHeader');
+    const modalBody = document.getElementById('modalBody'); 
+    const draggableItemsContainer = document.getElementById('draggable-items');
+    const dropTableBody = document.getElementById('drop-table-body');
+    const videoIframe = document.getElementById('videoIframe');
+    const modalCloseBtnTop = document.getElementById('modalCloseBtnTop');
+    // أزرار التنقل 
+    const navNext1 = document.getElementById('navNext1');
+    const navAnalyze1 = document.getElementById('navAnalyze1');
+    const navNext2 = document.getElementById('navNext2');
+    const navAnalyze2 = document.getElementById('navAnalyze2');
+    const navAnalyze3 = document.getElementById('navAnalyze3');
+    const printScoreButton = document.getElementById('printScoreButton'); // زر الطباعة الجديد
+
+
+    // ******************* دالة خلط المصفوفة *******************
+    function shuffleArray(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+    }
+    
+    // ******************* وظائف الواجهة المنبثقة *******************
+    function openModal(header, bodyHTML) { 
+        modalHeader.textContent = header;
+        modalBody.innerHTML = bodyHTML; 
+        modal.style.display = 'flex';
+    }
+
+    /**
+     * دالة تحديد الرسالة التحفيزية بناءً على الدرجة
+     */
+    function getMotivationalMessage(score, maxScore) {
+        const percentage = (score / maxScore) * 100;
+
+        if (percentage >= 90) {
+            return { title: 'متميز! 🌟 أداء خرافي!', text: `أنت عبقري يا **${studentName}**! لقد أظهرت فهماً كاملاً ومتقناً لكل القواعد النحوية. استمر في هذا الإبداع!` , color: 'var(--correct-color)', bgColor: '#ccffcc' };
+        } else if (percentage >= 75) {
+            return { title: 'رائع! ✨ بطل النحو!', text: `نتيجة ممتازة يا **${studentName}**! إتقانك للقواعد واضح جداً. أنت قريب جداً من العلامة الكاملة، راجع الأخطاء البسيطة لتصل للقمة.` , color: 'var(--primary-color)', bgColor: '#f0f0ff' };
+        } else if (percentage >= 50) {
+            return { title: 'جيد جداً! 👍 خطوة موفقة!', text: `جهدك واضح يا **${studentName}**. لديك أساس قوي. ابحث عن النقاط التي أخطأت فيها وطورها، ومستواك سيتحسن سريعاً بإذن الله.` , color: 'var(--accent-color)', bgColor: '#fff8e6' };
+        } else {
+            return { title: 'بداية جيدة! 🌱 مستقبلك مشرق!', text: `لا بأس يا **${studentName}**. لكل بطل بداية. راجع الدرس والملاحظات التعليمية وحاول مرة أخرى. لا تستسلم، المثابرة هي مفتاح النجاح!` , color: 'var(--wrong-color)', bgColor: '#ffe0e0' };
+        }
+    }
+    
+    /**
+     * دالة عرض شاشة النتيجة النهائية
+     */
+    function finishGameAndPrint() {
+        if (!stage3Checked) {
+             showWarningModal(
+                '⚠️ تنبيه: تحليل البازل مطلوب',
+                'يجب الضغط على زر **"تحليل الإجابة"** أولاً للتأكد من إكمال المرحلة الرابعة وحساب النتيجة النهائية.'
+            );
+            return;
+        }
+
+        gameFinished = true;
+        // إخفاء المراحل وشريط التنقل
+        stage1El.style.display = 'none';
+        stage2El.style.display = 'none';
+        stage2_5_El.style.display = 'none';
+        stage3El.style.display = 'none';
+        document.querySelector('.header-bar').style.display = 'none';
+        
+        // عرض شاشة النتيجة النهائية
+        finalScoreScreen.style.display = 'block';
+
+        const totalScoreFormatted = totalScore.toFixed(1).replace('.0', '');
+        const maxScoreFormatted = maxScore.toFixed(1).replace('.0', '');
+        const motivational = getMotivationalMessage(totalScore, maxScore);
+        
+        finalScoreScreen.innerHTML = `
+            <h2>بطاقة نتيجة الطالب</h2>
+            <div class="print-data">
+                <p>الاسم: <strong>${studentName}</strong></p>
+                <p>الفصل: <strong>${studentClass}</strong></p>
+            </div>
+
+            <div class="motivation-box-print" style="background: ${motivational.bgColor}; border-color: ${motivational.color}; color: ${motivational.color};">
+                <h3 style="color: ${motivational.color};">${motivational.title}</h3>
+                <p>${motivational.text.replace(`**${studentName}**`, `<strong>${studentName}</strong>`)}</p>
+            </div>
+            
+            <div class="score-summary-print">
+                <p>الدرجة النهائية التي حصلت عليها هي:</p>
+                <span class="score-value-print">${totalScoreFormatted} / ${maxScoreFormatted}</span>
+            </div>
+
+            <p class="teacher-note">أبدعت أيها النحوي الصغير، دعواتي لك بالتوفيق، معلمك،،،</p>
+
+            <button type="button" id="printResultButton" onclick="printResult()" 
+                style="background-color: var(--dark-cyan); width: 60%; margin: 30px auto 0; display: block; padding: 15px 40px; font-size: 1.3em;">
+                🖨️ طباعة النتيجة
+            </button>
+        `;
+        
+        // نداء للطباعة تلقائيا (اختياري)
+        // printResult();
+    }
+    
+    /**
+     * دالة الطباعة
+     */
+    function printResult() {
+        window.print();
+    }
+    
+    // ******************* وظائف التحذير *******************
+    /**
+     * للتحقق من وجود إجابة واحدة على الأقل في المرحلة (لأجل التحليل الجزئي)
+     */
+    function hasAnyAnswer(questions, stageId) {
+        for (let i = 0; i < questions.length; i++) {
+            if (document.querySelector(`#${stageId} input[name="${questions[i].name}"]:checked`)) {
+                return true;
+            }
+        }
+        return false;
+    }
+    
+    /**
+     * للتحقق من إكمال جميع الأسئلة (لأجل زر التالي)
+     */
+    function checkAllQuestionsAnswered(questions, stageId) {
+        for (let i = 0; i < questions.length; i++) {
+            if (!document.querySelector(`#${stageId} input[name="${questions[i].name}"]:checked`)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    function showWarningModal(headerText, bodyText) {
+        const warningModal = document.getElementById('warningModal');
+        document.getElementById('warningHeader').textContent = headerText;
+        document.getElementById('warningBody').textContent = bodyText;
+        warningModal.style.display = 'flex';
+    }
+    
+    // ******************* وظيفة بدء اللعبة *******************
+    function startGame() {
+        const nameInput = document.getElementById('studentNameInput');
+        const classInput = document.getElementById('studentClassInput');
+        
+        if (nameInput.value.trim() === '' || classInput.value.trim() === '') {
+            showWarningModal('⚠️ بيانات ناقصة', 'يرجى إدخال الاسم الثلاثي والفصل الدراسي للمتابعة.');
+            return;
+        }
+
+        studentName = nameInput.value.trim();
+        studentClass = classInput.value.trim();
+
+        startScreen.style.display = 'none';
+        stage1El.style.display = 'block';
+        
+        const headerBar = document.querySelector('.header-bar');
+        if (headerBar) headerBar.style.display = 'flex'; 
+
+        updateScoreDisplay();
+    }
+    
+    // ******************* وظائف التمهيد *******************
+    function generateForms(container, questions) {
+        container.innerHTML = '';
+        questions.forEach(q => {
+            const itemDiv = document.createElement('div');
+            itemDiv.className = 'question-item';
+            
+            const labelText = q.sentence ? q.sentence.replace('(...)', '______') : q.label;
+            
+            itemDiv.innerHTML = `<span class="question-label">${labelText}</span><div class="options-group">`;
+            
+            const qOptions = [...q.options]; // إنشاء نسخة للخلط
+            shuffleArray(qOptions); 
+            
+            qOptions.forEach(option => {
+                const optionId = `${q.name}-${option.replace(/\s/g, '_')}`;
+                itemDiv.querySelector('.options-group').innerHTML += `
+                    <input type="radio" id="${optionId}" name="${q.name}" value="${option}">
+                    <label class="option-label" for="${optionId}">${option}</label>
+                `;
+            });
+            container.appendChild(itemDiv);
+            
+            // إضافة مستمع للتغيير لتمكين/تعطيل زر التالي 
+            document.querySelectorAll(`input[name="${q.name}"]`).forEach(input => {
+                input.addEventListener('change', (e) => {
+                    checkStageCompletion(); 
+                });
+            });
+        });
+    }
+    
+    /**
+     * دالة جديدة لاحتساب نقاط المرحلة 1 أو 2 
+     */
+    function calculateStageScore(questions) {
+        let currentStageScore = 0;
+        let stageId = questions === stage1Questions ? 'stage1' : 'stage2';
+        let scorePerQ = questions === stage1Questions ? scorePerQ1 : scorePerQ2;
+
+        questions.forEach(q => {
+            const selectedOption = document.querySelector(`#${stageId} input[name="${q.name}"]:checked`);
+            
+            if (selectedOption) {
+                const userAnswer = cleanText(selectedOption.value);
+                const correctAnswer = cleanText(q.correct);
+                
+                if (userAnswer === correctAnswer) {
+                    currentStageScore += scorePerQ; 
+                }
+            }
+        });
+        
+        if (stageId === 'stage1') {
+            stage1Score = currentStageScore;
+        } else {
+            stage2Score = currentStageScore;
+        }
+    }
+
+    
+    function checkStageCompletion() {
+        // التحقق من المرحلة 1 (لأجل زر التالي)
+        const completion1 = checkAllQuestionsAnswered(stage1Questions, 'stage1');
+        navNext1.disabled = !completion1;
+        
+        // التحقق من المرحلة 2 (لأجل زر التالي)
+        const completion2 = checkAllQuestionsAnswered(stage2Questions, 'stage2');
+        navNext2.disabled = !completion2;
+        
+        // تفعيل زر الطباعة (printScoreButton) إذا تم تحليل المرحلة 4 بنجاح
+        if (stage3El.style.display === 'block') {
+             printScoreButton.disabled = !stage3Checked;
+        }
+    }
+    
+    function generateStage3Elements() {
+        draggableItemsContainer.innerHTML = '';
+        
+        const shuffledItems = draggableItemsData.sort(() => Math.random() - 0.5);
+        shuffledItems.forEach((data, index) => {
+            const itemDiv = document.createElement('div');
+            itemDiv.className = 'drag-item';
+            itemDiv.draggable = true;
+            itemDiv.id = `drag-${index}`;
+            itemDiv.textContent = data.item;
+            itemDiv.setAttribute('data-target', data.target);
+            draggableItemsContainer.appendChild(itemDiv);
+        });
+
+        dropTableBody.innerHTML = '';
+        finalTableData.forEach(row => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${row.label}</td>
+                <td class="drop-target" data-accept="${row.col1Target}" id="${row.col1Target}"></td>
+                <td class="drop-target" data-accept="${row.col2Target}" id="${row.col2Target}"></td>
+            `;
+            dropTableBody.appendChild(tr);
+        });
+        
+        setupDragAndDropListeners();
+        // تفعيل زر التحليل إذا كانت هناك عناصر في الصندوق 
+        navAnalyze3.disabled = false;
+        printScoreButton.disabled = true; // زر الطباعة معطل في البداية
+    }
+    
+    function setupDragAndDropListeners() {
+        const targets = document.querySelectorAll('.drop-target');
+        const items = document.querySelectorAll('.drag-item');
+        
+        items.forEach(item => {
+            item.removeEventListener('dragstart', dragStart); 
+            item.addEventListener('dragstart', dragStart);
+        });
+        
+        targets.forEach(target => {
+            target.removeEventListener('dragover', dragOver);
+            target.removeEventListener('dragenter', dragEnter);
+            target.removeEventListener('dragleave', dragLeave);
+            target.removeEventListener('drop', drop);
+            
+            target.addEventListener('dragover', dragOver);
+            target.addEventListener('dragenter', dragEnter);
+            target.addEventListener('dragleave', dragLeave);
+            target.addEventListener('drop', drop);
+        });
+        
+        const dragWrapper = document.getElementById('drag-items-wrapper');
+        dragWrapper.removeEventListener('dragover', dragOver);
+        dragWrapper.removeEventListener('drop', drop);
+        dragWrapper.addEventListener('dragover', dragOver);
+        dragWrapper.addEventListener('drop', drop);
+        
+        draggableItemsContainer.removeEventListener('dragover', dragOver);
+        draggableItemsContainer.removeEventListener('drop', drop);
+        draggableItemsContainer.addEventListener('dragover', dragOver);
+        draggableItemsContainer.addEventListener('drop', drop);
+    }
+
+    window.onload = () => {
+        generateForms(formsContainer, stage1Questions);
+        generateForms(extractionContainer, stage2Questions);
+        generateStage3Elements();
+        
+        // إخفاء كل المراحل وإظهار شاشة البداية فقط
+        startScreen.style.display = 'block';
+        stage1El.style.display = 'none'; 
+        stage2El.style.display = 'none'; 
+        stage2_5_El.style.display = 'none'; 
+        stage3El.style.display = 'none'; 
+        finalScoreScreen.style.display = 'none';
+        
+        // إخفاء شريط النتيجة حتى بدء اللعبة
+        const headerBar = document.querySelector('.header-bar');
+        if (headerBar) headerBar.style.display = 'none'; 
+
+        // ربط زر البدء بالدالة الجديدة
+        document.getElementById('startButton').addEventListener('click', startGame);
+
+        updateScoreDisplay();
+        checkStageCompletion(); // للتحقق من حالة الأزرار في البداية
+    };
+    
+    function updateScoreDisplay() {
+        totalScore = stage1Score + stage2Score + stage3Score; 
+        
+        totalScoreDisplay.textContent = `${totalScore.toFixed(1).replace('.0', '')} / ${maxScore}`;
+    }
+
+    function cleanText(text) {
+        return text.trim().replace(/[ًٌٍَُِّْ]/g, "").toLowerCase();
+    }
+
+    // ******************* وظائف السحب والإفلات *******************
+    let draggedItem = null;
+
+    function dragStart(e) {
+        if (gameFinished || e.target.draggable === false) { 
+            e.preventDefault();
+            return;
+        }
+
+        draggedItem = e.target;
+        e.dataTransfer.setData('text/plain', e.target.id);
+        setTimeout(() => e.target.style.opacity = '0.5', 0);
+    }
+
+    function dragOver(e) {
+        e.preventDefault(); 
+        
+        if (gameFinished) {
+            e.dataTransfer.dropEffect = 'none';
+            return;
+        }
+        
+        let targetCell = e.target.closest('.drop-target');
+        
+        if (targetCell && targetCell.children.length === 0) {
+            e.dataTransfer.dropEffect = 'move';
+            return;
+        }
+        if (e.target.id === 'draggable-items' || e.target.closest('#drag-items-wrapper')) {
+            e.dataTransfer.dropEffect = 'move';
+            return;
+        }
+        
+        e.dataTransfer.dropEffect = 'none';
+    }
+
+    function dragEnter(e) {
+        let targetCell = e.target.closest('.drop-target'); 
+        if (targetCell && targetCell.children.length === 0 && !gameFinished) {
+            targetCell.classList.add('hover');
+        }
+    }
+
+    function dragLeave(e) {
+        let targetCell = e.target.closest('.drop-target');
+        if (targetCell) {
+            targetCell.classList.remove('hover');
+        }
+    }
+
+    function drop(e) {
+        e.preventDefault();
+        
+        if (gameFinished) return;
+        
+        const data = e.dataTransfer.getData('text/plain');
+        const item = document.getElementById(data);
+        
+        if (!item) return;
+        
+        item.style.opacity = '1';
+        
+        // إزالة التغذية الراجعة من أي مكان كان فيه العنصر
+        item.classList.remove('correct', 'wrong');
+        if(item.parentElement && item.parentElement.classList.contains('drop-target')) {
+             item.parentElement.classList.remove('correct', 'wrong', 'hover');
+        }
+        
+        let actualDropTarget = e.target.closest('.drop-target');
+        
+        if (actualDropTarget && actualDropTarget.children.length === 0) {
+            actualDropTarget.classList.remove('hover');
+            actualDropTarget.appendChild(item);
+            
+            // إلغاء حالة التحقق عند تغيير البازل
+            stage3Checked = false;
+            printScoreButton.disabled = true;
+            navAnalyze3.classList.remove('analyzed'); // إزالة اللون الرمادي عند تغيير الإجابة
+            navAnalyze3.disabled = false;
+            
+            return; 
+        } 
+        
+        let returnContainer = document.getElementById('draggable-items');
+        let droppedOnSourceArea = e.target.closest('#drag-items-wrapper') || e.target === returnContainer;
+        
+        if (droppedOnSourceArea) {
+             if (item.parentElement && item.parentElement.classList.contains('drop-target')) {
+                item.parentElement.classList.remove('correct', 'wrong', 'hover'); 
+             }
+            returnContainer.appendChild(item);
+            
+            // إلغاء حالة التحقق عند تغيير البازل
+            stage3Checked = false;
+            printScoreButton.disabled = true;
+            navAnalyze3.classList.remove('analyzed'); // إزالة اللون الرمادي عند تغيير الإجابة
+            navAnalyze3.disabled = false;
+            
+            return;
+        }
+    }
+    
+    /**
+     * التحقق مما إذا كانت جميع خانات الإفلات مملوءة.
+     * @param {boolean} showAlert - هل يجب إظهار تحذير إذا كانت غير مكتملة.
+     * @returns {boolean}
+     */
+    function checkAllDropsComplete(showAlert = true) {
+        const allTargets = document.querySelectorAll('.drop-target');
+        const allFilled = Array.from(allTargets).every(target => target.children.length > 0);
+        
+        if (!allFilled && showAlert) {
+             showWarningModal(
+                '⚠️ تنبيه: إكمال البازل مطلوب',
+                'يرجى سحب جميع بطاقات البازل الـ 14 في الأماكن المخصصة لها قبل التحليل.'
+            );
+        }
+        return allFilled;
+    }
+    
+    /**
+     * للتحقق من وجود عنصر واحد على الأقل في خانات الإفلات (لأجل التحليل الجزئي)
+     */
+    function hasAnyDrop(showAlert = true) {
+        const anyDrop = document.querySelectorAll('.drop-target > .drag-item').length > 0;
+        
+        if (!anyDrop && showAlert) {
+             showWarningModal(
+                '⚠️ تنبيه: تحليل الإجابة',
+                'يرجى وضع بطاقة واحدة على الأقل في الجدول قبل التحليل.'
+            );
+        }
+        return anyDrop;
+    }
+
+
+    // ******************* وظائف الانتقال *******************
+    
+    function goToStage1() {
+        currentStageEl.textContent = 'المرحلة الحالية: 1 من 4 (الصيغ الخمس)';
+        stage1El.style.display = 'block';
+        stage2El.style.display = 'none';
+        stage2_5_El.style.display = 'none'; 
+        stage3El.style.display = 'none';
+        finalScoreScreen.style.display = 'none';
+        checkStageCompletion();
+        // التأكد من أن زر التحليل مفعل
+        navAnalyze1.disabled = false;
+        navAnalyze1.classList.remove('analyzed'); // إزالة اللون الرمادي
+        // إزالة التغذية الراجعة القديمة
+        document.querySelectorAll(`#stage1 .option-label`).forEach(label => {
+            label.classList.remove('correct-feedback', 'wrong-feedback');
+        });
+    }
+
+    function goToStage2() {
+        calculateStageScore(stage1Questions); // حساب النتيجة قبل التحقق
+        updateScoreDisplay(); // تحديث عرض النتيجة
+        
+        const completion = checkAllQuestionsAnswered(stage1Questions, 'stage1');
+        // هنا نتحقق إذا لم يكن مكتملًا ولم يتم تعطيل زر التالي مسبقًا
+        if (!completion && !navNext1.disabled) { 
+             showWarningModal(
+                '⚠️ تنبيه: إكمال المرحلة مطلوب',
+                'لا يمكن الانتقال قبل الإجابة على جميع أسئلة المرحلة الأولى.' 
+            );
+            return;
+        }
+        
+        if (stage2_5_El.style.display === 'block' && videoIframe) {
+             videoIframe.src = ''; 
+        }
+        
+        currentStageEl.textContent = 'المرحلة الحالية: 2 من 4 (إكمال الفراغ)';
+        stage1El.style.display = 'none';
+        stage2El.style.display = 'block';
+        stage2_5_El.style.display = 'none'; 
+        stage3El.style.display = 'none';
+        finalScoreScreen.style.display = 'none';
+        checkStageCompletion();
+        // التأكد من أن زر التحليل مفعل
+        navAnalyze2.disabled = false;
+        navAnalyze2.classList.remove('analyzed'); // إزالة اللون الرمادي
+         // إزالة التغذية الراجعة القديمة
+        document.querySelectorAll(`#stage2 .option-label`).forEach(label => {
+            label.classList.remove('correct-feedback', 'wrong-feedback');
+        });
+    }
+    
+    function goToStage2_5() {
+        calculateStageScore(stage2Questions); // حساب النتيجة قبل التحقق
+        updateScoreDisplay(); // تحديث عرض النتيجة
+        
+        const completion = checkAllQuestionsAnswered(stage2Questions, 'stage2');
+        if (!completion && !navNext2.disabled) { // عدم التحذير إذا تم التحليل مسبقاً
+             showWarningModal(
+                '⚠️ تنبيه: إكمال المرحلة مطلوب',
+                'لا يمكن الانتقال قبل الإجابة على جميع أسئلة المرحلة الثانية.' 
+            );
+            return;
+        }
+        
+        if (stage2_5_El.style.display === 'block' && videoIframe) {
+             videoIframe.src = ''; 
+        }
+        
+        currentStageEl.textContent = 'المرحلة الحالية: 3 من 4 (فيديو تعليمي)';
+        stage1El.style.display = 'none';
+        stage2El.style.display = 'none';
+        stage3El.style.display = 'none';
+        finalScoreScreen.style.display = 'none';
+        stage2_5_El.style.display = 'block';
+
+        if (videoIframe) {
+            videoIframe.src = '';
+            videoIframe.src = videoOriginalSrc; // استخدام الرابط المُصلح
+        }
+    }
+
+    function goToStage3() {
+        if (videoIframe) {
+            videoIframe.src = ''; 
+        }
+        
+        currentStageEl.textContent = 'المرحلة الحالية: 4 من 4 (لعبة البازل)';
+        stage1El.style.display = 'none';
+        stage2El.style.display = 'none';
+        stage2_5_El.style.display = 'none'; 
+        finalScoreScreen.style.display = 'none';
+        stage3El.style.display = 'block'; 
+        
+        // تفعيل زر التحليل للمرحلة 4 (إذا لم يكن قد تم التحليل سابقاً)
+        if (!stage3Checked) {
+            navAnalyze3.disabled = false;
+            navAnalyze3.classList.remove('analyzed'); // التأكد من إزالة اللون الرمادي
+        } else {
+            // إذا تم التحليل سابقًا، يبقى باللون الرمادي
+            navAnalyze3.classList.add('analyzed');
+        }
+        
+        // تعطيل زر الطباعة حتى يتم التحليل
+        printScoreButton.disabled = true;
+    }
+    
+    /**
+     * إغلاق النافذة المنبثقة والتعامل مع حالة إنهاء اللعبة أو مسح الـ feedback.
+     */
+    function closeModalAndProceed() {
+        modal.style.display = 'none'; 
+        
+        // مسح التغذية الراجعة البصرية وإعادة تفعيل السحب بعد إغلاق نافذة التحليل في المرحلة الرابعة
+        document.querySelectorAll('.drag-item').forEach(item => {
+             item.classList.remove('correct', 'wrong');
+             // لا نعيد تفعيل السحب هنا حتى لا يتم التلاعب بالنتيجة إذا تم التحليل الكامل
+        });
+        document.querySelectorAll('.drop-target').forEach(target => target.classList.remove('correct', 'wrong'));
+        
+        // مسح التغذية الراجعة في المراحل الأخرى
+        // لا داعي لمسحها هنا لأنها ستُمسح عند الانتقال إلى المرحلة التالية أو السابقة
+        // أو عند إعادة ضغط زر التحليل (من خلال checkStage).
+        
+        // إعادة تفعيل زر التحليل للمرحلة 4 إذا لم يتم إنهاء اللعبة بعد
+        if (stage3El.style.display === 'block' && !gameFinished) {
+             // لا نغير حالة الزر هنا، يتم التحكم بها داخل checkStage3
+        }
+    }
+
+
+    // ******************* وظائف التحقق *******************
+
+    /**
+     * دالة عامة للتحليل تستخدم للمرحلتين 1 و 2
+     */
+    function checkStage(questions, stageId, maxStageScore, scorePerQ) {
+        const analyzeButton = (stageId === 'stage1') ? navAnalyze1 : navAnalyze2;
+        
+        // 1. التحقق أولاً من وجود إجابة واحدة على الأقل
+        if (!hasAnyAnswer(questions, stageId)) {
+             showWarningModal(
+                '⚠️ تنبيه: تحليل الإجابة',
+                'يرجى الإجابة على سؤال واحد على الأقل قبل التحليل.'
+            );
+            return;
+        }
+
+        let currentStageScore = 0; 
+        let analysisHTML = `<h3>تحليل المرحلة ${stageId === 'stage1' ? 'الأولى (الصيغ الخمس)' : 'الثانية (إكمال الفراغ)'}:</h3><div style="max-height: 300px; overflow-y: auto;">`;
+        let answeredCorrectly = 0;
+        let answeredCount = 0;
+        
+        // 2. إزالة التغذية الراجعة القديمة
+        document.querySelectorAll(`#${stageId} .option-label`).forEach(label => {
+            label.classList.remove('correct-feedback', 'wrong-feedback');
+        });
+        
+        // 3. إعادة حساب النتيجة للتأكد وتحديث شاشة التحليل
+        let tempScore = 0;
+        
+        // 4. تحليل الإجابات وإظهار التغذية الراجعة
+        questions.forEach((q, index) => {
+            const selectedOption = document.querySelector(`input[name="${q.name}"]:checked`);
+            
+            // **الإصلاح: حذف تعطيل الخيارات هنا**
+            /* const allOptions = document.querySelectorAll(`input[name="${q.name}"]`);
+            allOptions.forEach(input => {
+                input.disabled = true; 
+                input.nextElementSibling.style.cursor = 'default';
+            });
+            */
+            // **********************************************
+
+            if (selectedOption) {
+                answeredCount++;
+                const userAnswer = cleanText(selectedOption.value);
+                const correctAnswer = cleanText(q.correct);
+                const correctLabel = document.querySelector(`input[name="${q.name}"][value="${q.correct}"] + .option-label`);
+                
+                let isCorrect = (userAnswer === correctAnswer);
+                
+                if (isCorrect) {
+                    answeredCorrectly++;
+                    tempScore += scorePerQ; // يتم احتساب النقاط
+                    selectedOption.nextElementSibling.classList.add('correct-feedback');
+                    
+                    const displayLabel = q.label ? q.label : q.sentence.replace('(...)', '______');
+                    analysisHTML += `<div style="color:var(--correct-color); font-weight: bold;" class="analysis-item">✅ السؤال ${index + 1} (${displayLabel}): **${q.correct}** (صحيح)</div>`;
+                } else {
+                    let userDisplay = selectedOption.value;
+                    selectedOption.nextElementSibling.classList.add('wrong-feedback');
+                    if (correctLabel) {
+                        correctLabel.classList.add('correct-feedback');
+                    }
+                    
+                    const displayLabel = q.label ? q.label : q.sentence.replace('(...)', '______');
+                    analysisHTML += `<div style="color:var(--wrong-color);" class="analysis-item">❌ السؤال ${index + 1} (إجابتك: ${userDisplay}): الصحيحة هي: **${q.correct}**</div>`;
+                }
+            }
+        });
+        
+        // 5. تحديث النتيجة النهائية بعد التحليل
+        if (stageId === 'stage1') {
+            stage1Score = tempScore;
+        } else {
+            stage2Score = tempScore;
+        }
+        updateScoreDisplay();
+        currentStageScore = tempScore;
+
+
+        analysisHTML += `</div>`; 
+
+        let modalHeader = answeredCorrectly === answeredCount && answeredCount > 0 ? '🌟 نتائج إجاباتك! 🌟' : 'نتائج إجاباتك (يوجد أخطاء)!';
+        let stageScoreFormatted = currentStageScore.toFixed(1).replace('.0', '');
+        let totalScoreFormatted = totalScore.toFixed(1).replace('.0', '');
+        
+        modalCloseBtnTop.textContent = 'رجوع';
+
+        // **التصحيح** إضافة كلاس `analyzed` لتغيير لون الزر
+        analyzeButton.classList.add('analyzed'); 
+        
+        let modalContentHTML = `${analysisHTML}<p style="font-weight: bold; margin-top: 15px;">
+        تم تحليل **${answeredCount}** سؤال (الإجابات التي تم اختيارها). درجتك الحالية في المرحلة: ${stageScoreFormatted} / ${maxStageScore}
+        </p>`;
+        modalContentHTML += `<div class="final-score-display">المجموع الكلي الحالي: ${totalScoreFormatted} / ${maxScore}</div>`;
+
+        openModal(modalHeader, modalContentHTML);
+    }
+    
+    // ربط الدالة العامة بالمراحل
+    function checkStage1() {
+        checkStage(stage1Questions, 'stage1', 5, scorePerQ1);
+    }
+    function checkStage2() {
+        checkStage(stage2Questions, 'stage2', 4, scorePerQ2);
+    }
+
+    /**
+     * وظيفة التحقق من المرحلة الثالثة (البازل)
+     */
+    function checkStage3(isFinal = false) {
+        stage3Score = 0;
+        let correctCount = 0;
+        let answeredCount = 0; 
+        let analysisHTML = `<h3>تحليل المرحلة الرابعة (لعبة البازل):</h3><div style="max-height: 300px; overflow-y: auto;">`;
+        const targets = document.querySelectorAll('.drop-target');
+        
+        // التحقق أولاً من وجود بطاقة واحدة على الأقل في الجدول
+        if (!hasAnyDrop(true)) {
+             return;
+        }
+        
+        // 1. تعطيل السحب عند التحليل (فقط إذا كانت جميع الخلايا ممتلئة)
+        targets.forEach(target => {
+            target.classList.remove('correct', 'wrong', 'hover'); 
+        });
+        document.querySelectorAll('.drag-item').forEach(item => {
+            item.classList.remove('correct', 'wrong');
+            // لا يتم تعطيل السحب هنا إلا إذا كانت جميع الخلايا ممتلئة (للتحليل الكامل)
+            if (checkAllDropsComplete(false)) {
+                 item.draggable = false; 
+            } else {
+                item.draggable = true; // التأكد من تفعيل السحب إذا كان تحليلاً جزئياً
+            }
+        });
+        
+        // 2. تحليل الإجابات
+        targets.forEach(target => {
+            target.classList.remove('hover'); 
+            
+            if (target.children.length > 0) {
+                answeredCount++;
+                const item = target.children[0];
+                const itemTarget = item.getAttribute('data-target');
+                const targetAccept = target.getAttribute('data-accept');
+                const itemText = item.textContent;
+                
+                let rowLabel = target.parentElement.querySelector('td:first-child').textContent;
+                let colLabel = target.getAttribute('data-accept').includes('col1') ? 'جمع المذكر السالم' : 'الأفعال الخمسة';
+
+                if (itemTarget === targetAccept) {
+                    correctCount++;
+                    stage3Score += scorePerDrop;
+                    target.classList.add('correct');
+                    item.classList.add('correct');
+                    analysisHTML += `<div style="color:var(--correct-color); font-weight: bold;" class="analysis-item">✅ **${itemText}** (في خانة ${rowLabel} - ${colLabel}): الإجابة صحيحة.</div>`;
+                } else {
+                    target.classList.add('wrong');
+                    item.classList.add('wrong');
+                    let correctCol = itemTarget.includes('col1') ? 'جمع المذكر السالم' : 'الأفعال الخمسة';
+                    const correctTarget = document.getElementById(itemTarget);
+                    const correctRowLabel = correctTarget ? correctTarget.parentElement.querySelector('td:first-child').textContent : '';
+
+                    analysisHTML += `<div style="color:var(--wrong-color);" class="analysis-item">❌ **${itemText}** في مكان خاطئ (الموقع الحالي: ${rowLabel} - ${colLabel}). الموقع الصحيح: <strong>${correctRowLabel} - ${correctCol}</strong>.</div>`;
+                }
+            }
+        });
+
+        analysisHTML += `</div>`; 
+        
+        updateScoreDisplay(); // تحديث عرض النتيجة
+        let stageScoreFormatted = stage3Score.toFixed(1).replace('.0', '');
+        let totalScoreFormatted = totalScore.toFixed(1).replace('.0', '');
+        
+        
+        // 3. تحديث حالة التحقق والأزرار
+        const allFilled = checkAllDropsComplete(false);
+        if(allFilled) {
+             stage3Checked = true;
+             navAnalyze3.classList.add('analyzed'); // إضافة اللون الرمادي
+             printScoreButton.disabled = false; // تفعيل زر الطباعة بعد اكتمال التحليل
+             analysisHTML += `<p style="text-align: center; margin-top: 20px; font-weight: bold; color: var(--dark-cyan);">يمكنك الآن الضغط على زر "طباعة النتيجة" لإنهاء اللعبة.</p>`;
+        } else {
+             navAnalyze3.classList.add('analyzed'); // تغيير اللون حتى للتحليل الجزئي
+             stage3Checked = false;
+        }
+        
+        // ** عرض نافذة التحليل العادية **
+        modalCloseBtnTop.textContent = 'رجوع'; 
+        
+        let modalHeader = correctCount === answeredCount ? '🌟 نتائج تحليل المرحلة الرابعة! 🌟' : 'نتائج تحليل المرحلة الرابعة (راجع إجاباتك)!';
+        
+        modalContentHTML = `${analysisHTML}<p style="font-weight: bold; margin-top: 15px;">تم تحليل ${answeredCount} بطاقة من ${draggableItemsData.length}. درجتك في المرحلة الرابعة: ${stageScoreFormatted} / 7</p>`;
+        modalContentHTML += `<div class="final-score-display">المجموع الكلي الحالي: ${totalScoreFormatted} / ${maxScore}</div>`;
+        
+        openModal(modalHeader, modalContentHTML);
+        
+    }
+
+</script>
+
+</body>
+</html>
